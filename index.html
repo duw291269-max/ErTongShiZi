@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>儿童识字小报生成器</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 头部 -->
+    <header class="header">
+      <h1 class="title">🎨 儿童识字小报生成器</h1>
+      <p class="subtitle">输入主题和标题，一键生成精美识字小报</p>
+    </header>
+
+    <!-- API Key 输入区 -->
+    <section class="card api-key-section">
+      <h2>🔑 API 设置</h2>
+      <div class="input-group">
+        <label for="apiKeyInput">Nano Banana Pro API Key</label>
+        <input type="password" id="apiKeyInput" placeholder="请输入你的API Key（将保存在浏览器本地）">
+        <button id="saveApiKeyBtn" class="btn btn-secondary">保存 API Key</button>
+      </div>
+      <p class="hint">
+        还没有API Key？请访问 <a href="https://kie.ai/api-key" target="_blank">Kie AI</a> 获取
+      </p>
+    </section>
+
+    <!-- 输入区 -->
+    <section class="card input-section">
+      <h2>📝 小报信息</h2>
+
+      <div class="input-group">
+        <label for="themeSelect">选择主题/场景</label>
+        <select id="themeSelect" class="select-input">
+          <option value="">-- 请选择 --</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="customTheme">或输入自定义主题</label>
+        <input type="text" id="customTheme" placeholder="例如：海底世界、太空站...">
+      </div>
+
+      <div class="input-group">
+        <label for="titleInput">小报标题 <span class="required">*</span></label>
+        <input type="text" id="titleInput" placeholder="例如：《走进超市》《快乐医院》">
+      </div>
+
+      <button id="generateBtn" class="btn btn-primary btn-large">🚀 生成小报</button>
+    </section>
+
+    <!-- 提示词预览区 -->
+    <section id="promptSection" class="card prompt-section hidden">
+      <h2>📄 生成的提示词</h2>
+      <p class="hint">你可以编辑提示词后再点击"生成小报"</p>
+      <textarea id="promptOutput" class="prompt-textarea" rows="10" readonly></textarea>
+    </section>
+
+    <!-- 状态消息 -->
+    <div id="statusMessage" class="status-message hidden">正在生成中...</div>
+    <div id="successMessage" class="success-message hidden"></div>
+    <div id="errorMessage" class="error-message hidden"></div>
+
+    <!-- 结果展示区 -->
+    <section id="resultSection" class="card result-section hidden">
+      <h2>🎉 生成结果</h2>
+
+      <div class="result-container">
+        <img id="resultImage" class="result-image" src="" alt="生成的识字小报">
+      </div>
+
+      <div class="result-actions">
+        <button id="downloadBtn" class="btn btn-success">⬇️ 下载图片</button>
+        <button id="regenerateBtn" class="btn btn-secondary">🔄 重新生成</button>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <p>使用 Nano Banana Pro AI 驱动 | 适合 5-9 岁儿童的识字学习</p>
+    </footer>
+  </div>
+
+  <!-- 脚本引入 -->
+  <script src="js/api-client.js"></script>
+  <script src="js/prompt-generator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
